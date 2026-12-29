@@ -38,26 +38,6 @@ int ImageLoad_PPM(char *filename, Image *image);
 void imagesave_PPM(char *filename, Image *image);
 void upsidedown(Image *im);
 
-void vert(Image *im);
-void vert_moy(Image *im);
-void vert_uniform(Image *im);
-void rouge_origin(Image *im);
-void gris_uniforme(Image *im);
-void swap_green_red(Image *im);
-
-void split_image(Image *Im, GLubyte *red, GLubyte *green, GLubyte *blue);
-void compress_color(GLubyte *color, int len, GLubyte *res); 
-void compress_color2(GLubyte *color, int len, FILE *fichier);
-void RLE_compress(Image *im, const char *name);
-void decompress_color(GLubyte *color, int len, FILE *file);
-void RLE_decompress(FILE *f, Image *img);
-
-void upgrade_compress_color(GLubyte *color, int len, FILE* fichier);
-void upgrade_RLE_compress(Image *im, const char *name);
-void upgrade_decompress_color(GLubyte *color, int len, FILE *file);
-void upgrade_RLE_decompress(FILE *f, Image *img);
-
-
 Color_tab* clut_init(int clut_size);
 void clut_free(Color_tab* Clut);
 int compare_colors(const void *a, const void *b);

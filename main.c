@@ -83,55 +83,15 @@ void menuFunc(int item) {
     free(image);
     exit(0);
     break;
-  case 1:
-    printf("Vert \n");
-    vert(image);
-    Display();
-    break;
-  case 2:
-    printf("Vert moyen \n");
-    vert_moy(image);
-    Display();
-    break;
-  case 3:
-    printf("Vert uniforme \n");
-    vert_uniform(image);
-    Display();
-    break;
-  case 4:
-    printf("Gris uniforme \n");
-    gris_uniforme(image);
-    Display();
-    break;
-  case 5:
-    printf("Rouge origine \n");
-    rouge_origin(image);
-    Display();
-    break;
-  case 6:
-    printf("Swap G and R \n");
-    swap_green_red(image);
-    Display();
-    break;
-    case 7:
+    case 1:
     printf("Entrer le nom pour l'image dans cette taille\n");
     scanf("%s", &s[0]);
     imagesave_PPM(s, image);
     break;
-  case 8:
+  case 2:
     printf("Taille de l image : %d %d\n", (int) image->sizeX, (int) image->sizeY);
     break;
-
-  case 9:
-    printf("RLE Compress \n");
-    RLE_compress(image, "test.bin");
-    break;
-  case 10:
-    printf("RLE Decompress \n");
-    FILE* f = fopen("test.bin", "rb");
-    RLE_decompress(f, image);
-    break;
-  case 11:
+  case 3:
     printf("CLUT Populate & fill\n");
     Color_tab* C = clut_init((int) image->sizeX * (int) image->sizeY);
     clut_populate(C, image);
@@ -165,17 +125,9 @@ int main(int argc, char **argv) {
 
   glutCreateMenu(menuFunc);
   glutAddMenuEntry("Quit", 0);
-  glutAddMenuEntry("Vert", 1);
-  glutAddMenuEntry("Vert moyen", 2);
-  glutAddMenuEntry("Vert uniforme", 3);
-  glutAddMenuEntry("Gris uniforme", 4);
-  glutAddMenuEntry("Rouge uniforme", 5);
-  glutAddMenuEntry("Swap G and R", 6);
-  glutAddMenuEntry("Save", 7);
-  glutAddMenuEntry("Infos", 8);
-  glutAddMenuEntry("RLE compress", 9);
-  glutAddMenuEntry("RLE decompress", 10);
-  glutAddMenuEntry("CLUT Populate", 11);
+  glutAddMenuEntry("Save", 1);
+  glutAddMenuEntry("Infos", 2);
+  glutAddMenuEntry("CLUT Populate", 3);
   glutAttachMenu(GLUT_LEFT_BUTTON);
 
 
