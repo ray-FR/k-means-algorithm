@@ -1,6 +1,7 @@
 # Prerequisites
 *.d
 *.idea/
+*.ppm
 # Object files
 *.o
 *.ko
