@@ -26,7 +26,7 @@ endif
 CFLAGS = -Wall
 LDFLAGS = -lm $(GL_LDFLAGS)
 #definition des fichiers et dossiers
-PROGNAME = palette
+PROGNAME = palette.out
 HEADERS = ima.h
 SOURCES = main.c ppm.c modif.c
 #SOURCES = main.c ppm.c modif.c rgb_hls.c
