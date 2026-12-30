@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
-
+#include <time.h>
 /* pour Linux / Mac */
 //#include <GL/freeglut.h>
 /* eventuellement sous Mac */
@@ -42,7 +42,7 @@ Color_tab* clut_init(int clut_size);
 void clut_free(Color_tab* Clut);
 void clut_populate(Color_tab* Clut, Image* im);
 int ColorToInt (GLubyte r, GLubyte g, GLubyte b);
-Color_tab* clut_select_k(Color_tab* Clut, int k);
+int* clut_select_k(Color_tab* Clut, int k);
 void clut_modify_img(Color_tab* Ck, Image* im);
 
 

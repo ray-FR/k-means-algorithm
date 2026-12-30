@@ -80,59 +80,30 @@ int ColorToInt ( GLubyte r, GLubyte g, GLubyte b){
 }
 
 
-Color_tab* clut_select_k(Color_tab* Clut, int k)
+int* clut_select_k(Color_tab* Clut, int k)
 {
-  int FOUND_EXISTING_ELEM = 0;
-  int COUNTER = 1;
-  Color_tab* Clut_k = clut_init(Clut->n);
-  assert(Clut_k);
-  Color elem = Clut->clut[0];
-  Clut_k->clut[0].r = Clut->clut[0].r;
-  Clut_k->clut[0].g = Clut->clut[0].g;
-  Clut_k->clut[0].b = Clut->clut[0].b;
-  int elem_val = ColorToInt(elem.r, elem.g, elem.b);
-  while (COUNTER <= k)
+  int FOUND_ELEM = 0;
+  int* tab_k_ids = malloc (sizeof *tab_k_ids * k);
+  assert(tab_k_ids);
+  int current_idx = 0;
+  while (current_idx != k)
   {
-    int FOUND_ELEMENT = 0;
-
-    for (int i = 0; i < Clut->n; i++)
+    int potential_choice = rand() % Clut->n;
+    int elem_val = ColorToInt(Clut->clut[potential_choice].r, Clut->clut[potential_choice].g, Clut->clut[potential_choice].b);
+    for (int i = 0; i<current_idx; i++)
     {
-      if (abs(ColorToInt(Clut->clut[i].r, Clut->clut[i].g, Clut->clut[i].b) - elem_val) > 10000000)
+      if (tab_k_ids[i] == potential_choice || abs(ColorToInt(Clut->clut[i].r, Clut->clut[i].g, Clut->clut[i].b) - elem_val) < 10000000)
       {
-
-        for (int j = 0; j<Clut_k->n; j++)
-        {
-          if (Clut->clut[i].r == Clut_k->clut[j].r && Clut->clut[i].g == Clut_k->clut[j].g && Clut->clut[i].b == Clut_k->clut[j].b)
-          {
-            FOUND_EXISTING_ELEM++;
-            break;
-          }
-        }
-        if (FOUND_EXISTING_ELEM)
-        {
-          FOUND_EXISTING_ELEM--;
-          continue;
-        }
-        elem = Clut->clut[i];
-        elem_val = ColorToInt(elem.r, elem.g, elem.b);
-        Clut_k->clut[Clut_k->n].r = Clut->clut[i].r;
-        Clut_k->clut[Clut_k->n].g = Clut->clut[i].g;
-        Clut_k->clut[Clut_k->n].b = Clut->clut[i].b;
-        COUNTER++;
-        FOUND_ELEMENT = 1;
+        FOUND_ELEM++;
         break;
       }
     }
-    if (!FOUND_ELEMENT)
-    {
-      printf("Did not find an element.\n");
-      exit(0);
-    }
-    if (COUNTER != k)
-      Clut_k->n++;
+    if (FOUND_ELEM)
+      FOUND_ELEM--;
+    else
+      current_idx++;
   }
-  return Clut_k;
-
+  return tab_k_ids;
 }
 
 void clut_modify_img(Color_tab* Ck, Image* im)
