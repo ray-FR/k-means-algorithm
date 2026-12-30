@@ -40,7 +40,6 @@ void upsidedown(Image *im);
 
 Color_tab* clut_init(int clut_size);
 void clut_free(Color_tab* Clut);
-int compare_colors(const void *a, const void *b);
 void clut_populate(Color_tab* Clut, Image* im);
 int ColorToInt (GLubyte r, GLubyte g, GLubyte b);
 Color_tab* clut_select_k(Color_tab* Clut, int k);

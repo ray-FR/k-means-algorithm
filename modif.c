@@ -20,15 +20,6 @@ void clut_free(Color_tab* Clut)
   free(Clut);
 }
 
-int compare_colors(const void *a, const void *b) {
-  const Color *ca = a;
-  const Color *cb = b;
-
-  if (cb->freq > ca->freq) return 1;
-  if (cb->freq < ca->freq) return -1;
-  return 0;
-}
-
 void clut_populate(Color_tab* Clut, Image* im)
 {
   int FOUND = 0;
@@ -67,7 +58,6 @@ void clut_populate(Color_tab* Clut, Image* im)
   }
 
 
-  qsort(Clut->clut, Clut->n, sizeof (Color), compare_colors);
   Clut->clut = realloc(Clut->clut, sizeof(*Clut->clut)*Clut->n);
 }
 
